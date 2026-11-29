@@ -15,7 +15,7 @@ Zwei Rubriken im einheitlichen Farbstil:
 |---|---|
 | `src/3d`, `src/2d` | Symbole: farbige SVG-Quellen (200 × 200), frei skalierbar; 3D als echte Isometrie |
 | `src/mono` | Symbole: einfarbige Linien-Icons (24 × 24, `currentColor`), Grundlage für Home Assistant (`shi:`) |
-| `frei/3d`, `frei/2d` | Symbole ohne Hintergrund (3D ohne Bodenplatte, 2D ohne Sockel), automatisch erzeugt |
+| `frei/3d`, `frei/2d` | Symbole ohne Hintergrund (3D ohne Bodenplatte, 2D ohne Sockel), auf den Inhalt zugeschnitten, automatisch erzeugt |
 | `png/3d`, `png/2d`, `png/3d-frei`, `png/2d-frei`, `png/mono` | PNG in 64 und 256 px |
 | `cricut` | Symbole in 2D für Schneideplotter (z. B. Cricut): nur Flächen, eine Ebene je Farbe, 100 mm groß |
 | `icons/src` | Icons: farbige SVG-Quellen (200 × 200) mit Sockel |

@@ -21,6 +21,20 @@ def frei(svg, style):
         for p in rest: svg = svg.replace(p, '', 1)
     return svg
 
+def zuschnitt(svg, rand=0.04):
+    """viewBox quadratisch auf den gezeichneten Inhalt zuschneiden (zentriert, kleiner Rand),
+    damit Symbole ohne Hintergrund ihre Fläche ausfüllen (z. B. als Bild in Dashboard-Kacheln)."""
+    n = 400
+    im = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=n, output_height=n))).convert('RGBA')
+    box = im.getchannel('A').getbbox()
+    if not box: return svg
+    f = 200 / n
+    x0, y0, x1, y1 = (v * f for v in box)
+    s = max(x1 - x0, y1 - y0) * (1 + 2 * rand)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    vb = f'{cx - s / 2:.1f} {cy - s / 2:.1f} {s:.1f} {s:.1f}'
+    return svg.replace('viewBox="0 0 200 200"', f'viewBox="{vb}"', 1)
+
 def png(src, out, size):
     out.parent.mkdir(parents=True, exist_ok=True)
     cairosvg.svg2png(url=str(src), write_to=str(out), output_width=size, output_height=size)
@@ -76,7 +90,7 @@ for style in ('3d', '2d'):
     for f in sorted((R / 'src' / style).glob('*.svg')):
         for s in SIZES: png(f, R / 'png' / style / str(s) / f'{f.stem}.png', s)
         fr = R / 'frei' / style / f'{f.stem}.svg'; fr.parent.mkdir(parents=True, exist_ok=True)
-        fr.write_text(frei(f.read_text(), style))
+        fr.write_text(zuschnitt(frei(f.read_text(), style)))
         for s in SIZES: png(fr, R / 'png' / f'{style}-frei' / str(s) / f'{f.stem}.png', s)
 # Icons (vereinfachter Stil): 2D mit Sockel, ohne Sockel, Cricut, App-Icon-Quelle 1024 px auf Weiß
 I = R / 'icons'
