@@ -28,6 +28,9 @@ Zwei Rubriken im einheitlichen Farbstil:
 
 - Webseiten und Apps: SVG direkt einbinden, z. B. `https://raw.githubusercontent.com/LinnFidelius/smart-home-icons/main/src/2d/pv.svg`
 - Home Assistant als Icon-Set: über den Marketplace (Typ Dashboard) installieren, danach in jedem Symbolfeld `shi:<name>` eintragen, z. B. `shi:waermepumpe`
+- Home Assistant, farbige Bilder lokal: dieselbe Installation liefert alle farbigen Varianten mit. In `custom:button-card` z. B.
+  `show_entity_picture: true` und `entity_picture: "[[[ return window.shiBild?.('tv', '3d-frei') ]]]"`.
+  Stile: `3d-frei` (Standard), `2d-frei`, `3d`, `2d`, `icon`, `icon-frei`. Kein Internet nötig, Aktualisierung über den Marketplace.
 - Home Assistant: in der [Energiefluss Card](https://github.com/LinnFidelius/energiefluss-card) sind alle Symbole bereits eingebaut
 - Plotter: Datei aus `cricut` in Design Space hochladen; jede Farbe ist eine eigene Ebene
 

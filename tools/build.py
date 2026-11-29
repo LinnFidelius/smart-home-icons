@@ -116,15 +116,33 @@ for f in sorted((R / 'src' / 'mono').glob('*.svg')):
         out = R / 'png' / 'mono' / str(s_) / f'{f.stem}.png'; out.parent.mkdir(parents=True, exist_ok=True)
         cairosvg.svg2png(bytestring=f.read_text().replace('currentColor', '#000000').encode(), write_to=str(out), output_width=s_, output_height=s_)
 VERSION = (R / 'VERSION').read_text().strip()
+# Farbige Varianten als Bilder (lokal über HACS): Stil -> Ordner
+BILD_ORDNER = {'3d-frei': R / 'frei' / '3d', '2d-frei': R / 'frei' / '2d', '3d': R / 'src' / '3d', '2d': R / 'src' / '2d',
+               'icon': I / 'src', 'icon-frei': I / 'frei'}
+bilder = {stil: {f.stem: f.read_text().strip() for f in sorted(d.glob('*.svg'))} for stil, d in BILD_ORDNER.items()}
 js = ('// Smart-Home-Icons für Home Assistant – automatisch erzeugt von tools/build.py\n'
       f'const SHI_VERSION = \'{VERSION}\';\n'
       '// Verwendung in jedem Symbolfeld: shi:<name>, z. B. shi:waermepumpe\n'
       'const SHI_ICONS = ' + json.dumps(mono, separators=(',', ':')) + ';\n'
+      '// Farbige Bilder: shiBild(name, stil) liefert eine data:-URL, z. B. in custom:button-card\n'
+      "// entity_picture: \"[[[ return window.shiBild?.('tv', '3d-frei') ]]]\"\n"
+      '// Stile: ' + ', '.join(BILD_ORDNER) + ' (Standard: 3d-frei)\n'
+      'const SHI_BILDER = ' + json.dumps(bilder, separators=(',', ':'), ensure_ascii=False) + ';\n'
+      'const SHI_URL_CACHE = new Map();\n'
+      "window.shiBild = (name, stil = '3d-frei') => {\n"
+      "  const key = stil + '/' + name;\n"
+      '  if (!SHI_URL_CACHE.has(key)) {\n'
+      '    const svg = (SHI_BILDER[stil] || {})[name];\n'
+      "    SHI_URL_CACHE.set(key, svg ? 'data:image/svg+xml,' + encodeURIComponent(svg) : '');\n"
+      '  }\n'
+      '  return SHI_URL_CACHE.get(key);\n'
+      '};\n'
+      "window.shiBilder = (stil = '3d-frei') => Object.keys(SHI_BILDER[stil] || {});\n"
       'window.customIcons = window.customIcons || {};\n'
       'window.customIcons.shi = {\n'
       '  getIcon: async (name) => ({ path: SHI_ICONS[name] || \'\' }),\n'
       '  getIconList: async () => Object.keys(SHI_ICONS).map((name) => ({ name })),\n'
       '};\n'
-      'console.info(\'%c SMART-HOME-ICONS %c \' + SHI_VERSION + \' · \' + Object.keys(SHI_ICONS).length + \' Symbole (shi:) \', \'background:#5B9BD5;color:#000;font-weight:bold\', \'background:#C6E0B4;color:#000\');\n')
+      'console.info(\'%c SMART-HOME-ICONS %c \' + SHI_VERSION + \' · \' + Object.keys(SHI_ICONS).length + \' Symbole (shi:), farbige Bilder (shiBild) \', \'background:#5B9BD5;color:#000;font-weight:bold\', \'background:#C6E0B4;color:#000\');\n')
 (R / 'smart-home-icons.js').write_text(js)
 print(len(names), 'Symbole gebaut')
