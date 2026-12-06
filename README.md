@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/banner-dark.svg">
+    <img src="assets/logo/banner.svg" alt="Smart Home Icons" width="520">
+  </picture>
+</p>
+
 # Smart-Home-Icons
 
 Zwei Rubriken im einheitlichen Farbstil:
