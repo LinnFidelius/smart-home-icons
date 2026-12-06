@@ -25,13 +25,19 @@ def plinth(col):
 def svg3(body): return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">%s</svg>' % body
 
 def sofa():
+    """Dreisitzer-Couch: lang (u), flach (v), Rückenlehne hinten, Armlehnen an den Enden, drei Sitzkissen."""
     b = '#8497B0'; k = '#9AC1E4'
     s = plinth('#CCCCFF')
-    s += box(.1, .9, .14, .36, 0, 40, b)                       # Rückenlehne
-    s += box(.1, .26, .36, .86, 0, 26, b, mix(b, 1.25))        # Armlehne links (hinten)
-    s += box(.26, .74, .36, .86, 0, 14, b)                     # Sitzfläche
-    s += box(.26, .5, .38, .86, 14, 22, k) + box(.5, .74, .38, .86, 14, 22, k)  # Sitzkissen
-    s += box(.74, .9, .36, .86, 0, 26, b, mix(b, 1.25))        # Armlehne rechts (vorn)
+    s += box(.04, .96, .3, .44, 0, 42, b)                       # Rückenlehne
+    s += box(.04, .16, .44, .78, 0, 22, b, mix(b, 1.25))        # Armlehne hinten
+    s += box(.16, .84, .44, .78, 0, 12, b)                      # Sitzgestell
+    for i in range(3):                                          # Sitzkissen
+        u0 = .16 + i * (.68 / 3)
+        s += box(u0 + .005, u0 + .68 / 3 - .005, .45, .77, 12, 19, k)
+    for i in range(3):                                          # Rückenkissen
+        u0 = .16 + i * (.68 / 3)
+        s += box(u0 + .01, u0 + .68 / 3 - .01, .36, .44, 19, 42, k)
+    s += box(.84, .96, .44, .78, 0, 22, b, mix(b, 1.25))        # Armlehne vorn
     return svg3(s)
 
 def bett():
@@ -62,7 +68,7 @@ def flat(body, sockel, w=1): return '<svg xmlns="http://www.w3.org/2000/svg" vie
 def r(x, y, w, h, c, rx=0): return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>' % (x, y, w, h, rx, c)
 
 D2 = {
- 'sofa': flat(r(34, 70, 132, 50, '#8497B0', 12) + r(22, 92, 32, 58, '#8497B0', 10) + r(146, 92, 32, 58, '#8497B0', 10) + r(50, 100, 100, 50, '#9AC1E4', 8) + r(100, 100, 2, 50, '#8497B0'), '#CCCCFF'),
+ 'sofa': flat(r(30, 74, 140, 46, '#8497B0', 12) + r(14, 96, 30, 54, '#8497B0', 10) + r(156, 96, 30, 54, '#8497B0', 10) + r(44, 106, 112, 44, '#8497B0', 6) + ''.join(r(46 + i * 37, 80, 34, 24, '#9AC1E4', 6) + r(46 + i * 37, 108, 34, 22, '#9AC1E4', 6) for i in range(3)), '#CCCCFF'),
  'bett': flat(r(26, 54, 148, 96, '#CC9900', 6) + r(34, 62, 132, 80, '#FFFFFF', 6) + r(42, 68, 52, 26, '#9AC1E4', 6) + r(106, 68, 52, 26, '#9AC1E4', 6) + r(34, 100, 132, 42, '#BCDFCE', 6), '#FFCCCC'),
  'badewanne': flat(r(20, 82, 160, 66, '#EDEDED', 18) + r(32, 92, 136, 44, '#9AC1E4', 12) + r(150, 40, 8, 44, '#C9CCD3', 3) + r(124, 36, 34, 8, '#C9CCD3', 3), '#CCFFFF'),
  'treppe': flat('<polygon points="26,150 26,120 66,120 66,96 106,96 106,72 146,72 146,48 174,48 174,150" fill="#EDEDED"/><polygon points="26,120 66,120 66,126 26,126" fill="#C9CCD3"/><polygon points="66,96 106,96 106,102 66,102" fill="#C9CCD3"/><polygon points="106,72 146,72 146,78 106,78" fill="#C9CCD3"/><polygon points="146,48 174,48 174,54 146,54" fill="#C9CCD3"/>', '#CCCC99'),
