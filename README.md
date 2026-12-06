@@ -49,6 +49,13 @@ Zwei Rubriken im einheitlichen Farbstil:
 
 Wünsche und Fehler gerne über [Issues](../../issues/new/choose) melden (GitHub-Konto nötig). In der Energiefluss Card führt auch der Link unten im Karten-Editor dorthin.
 
+## Weitere Karten dieser Reihe
+
+- [Shutter Plan](https://github.com/LinnFidelius/shutter-plan): Rollläden nach Sonne und Zeitfenster
+- [Energiefluss Card](https://github.com/LinnFidelius/energiefluss-card): Energiefluss im SMA-Stil
+- [Server Card](https://github.com/LinnFidelius/server-card): Hypervisor und NAS auf einen Blick
+- [Room Climate Card](https://github.com/LinnFidelius/room-climate-card): Raumklima nach Stockwerken
+
 ## Hinweise
 
 - Alle Symbole wurden mit Claude (KI von Anthropic) erstellt und vom Betreiber des Repositorys geprüft.
