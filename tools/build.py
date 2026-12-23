@@ -14,6 +14,7 @@ def frei(svg, style):
     """Variante ohne Hintergrund: 2D ohne Sockel, 3D ohne Bodenplatte (und ohne Tafel, falls noch vorhanden)."""
     if style == '2d':
         return re.sub(r'<rect x="16" y="1(50|64)"[^>]*/>', '', svg, count=2)
+    svg = re.sub(r'<polygon[^>]*class="boden"[^>]*/>', '', svg)  # Schatten auf dem Sockel
     polys = re.findall(r'<polygon[^>]*/>', svg)
     for p in polys[:3]: svg = svg.replace(p, '', 1)
     rest = polys[3:6]
