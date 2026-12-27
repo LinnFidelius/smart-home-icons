@@ -119,7 +119,7 @@ for f in sorted((R / 'src' / 'mono').glob('*.svg')):
 VERSION = (R / 'VERSION').read_text().strip()
 # Farbige Varianten als Bilder (lokal über HACS): Stil -> Ordner
 BILD_ORDNER = {'3d-frei': R / 'frei' / '3d', '2d-frei': R / 'frei' / '2d', '3d': R / 'src' / '3d', '2d': R / 'src' / '2d',
-               'icon': I / 'src', 'icon-frei': I / 'frei'}
+               'icon': I / 'src', 'icon-frei': I / 'frei', 'app': R / 'apps' / 'src'}
 bilder = {stil: {f.stem: f.read_text().strip() for f in sorted(d.glob('*.svg'))} for stil, d in BILD_ORDNER.items()}
 js = ('// Smart-Home-Icons für Home Assistant – automatisch erzeugt von tools/build.py\n'
       f'const SHI_VERSION = \'{VERSION}\';\n'

@@ -7,14 +7,17 @@
 
 # Smart-Home-Icons
 
-Zwei Rubriken im einheitlichen Farbstil:
+Drei Rubriken im einheitlichen Farbstil:
 
 - **Symbole** für Smart Home, Energie, Homeserver, Getränke und Essen: jedes Symbol isometrisch (3D), flach (2D) und als einfarbige Linie im Stil der Home-Assistant-Icons, 3D und 2D auch ohne Hintergrund.
-- **Icons** in vereinfachtem, flachem Stil, z. B. als App-Icons: 2D mit und ohne Sockel.
+- **Icons** in vereinfachtem, flachem Stil, z. B. für kleine Kacheln: 2D mit und ohne Sockel.
+- **App-Icons** als glänzende Kacheln für Apps und Repositorys, mit runden Ecken und randlos für den Home-Bildschirm.
 
 ![Übersicht Symbole](docs/uebersicht.png)
 
 ![Übersicht Icons](docs/icons.png)
+
+![Übersicht App-Icons](docs/app-icons.png)
 
 ## Formate
 
@@ -28,8 +31,12 @@ Zwei Rubriken im einheitlichen Farbstil:
 | `icons/src` | Icons: farbige SVG-Quellen (200 × 200) mit Sockel |
 | `icons/frei` | Icons ohne Sockel, automatisch erzeugt |
 | `icons/png/2d`, `icons/png/2d-frei` | Icons als PNG in 64 und 256 px |
-| `icons/png/app` | Icons auf weißem Grund in 1024 px, Ausgangsbild für App-Icons |
+| `icons/png/app` | Icons auf weißem Grund in 1024 px |
 | `icons/cricut` | Icons für Schneideplotter, wie `cricut` |
+| `apps/src` | App-Icons: farbige SVG-Kacheln (200 × 200) mit runden Ecken |
+| `apps/voll` | App-Icons ohne runde Ecken, für Systeme, die selbst zuschneiden |
+| `apps/png/64`, `256`, `512` | App-Icons als PNG |
+| `apps/png/app` | App-Icons randlos in 512 px, dazu je eine Fassung `-maskable` mit Sicherheitsrand |
 
 ## Verwendung
 
@@ -37,13 +44,13 @@ Zwei Rubriken im einheitlichen Farbstil:
 - Home Assistant als Icon-Set: über den Marketplace (Typ Dashboard) installieren, danach in jedem Symbolfeld `shi:<name>` eintragen, z. B. `shi:waermepumpe`
 - Home Assistant, farbige Bilder lokal: dieselbe Installation liefert alle farbigen Varianten mit. In `custom:button-card` z. B.
   `show_entity_picture: true` und `entity_picture: "[[[ return window.shiBild?.('tv', '3d-frei') ]]]"`.
-  Stile: `3d-frei` (Standard), `2d-frei`, `3d`, `2d`, `icon`, `icon-frei`. Kein Internet nötig, Aktualisierung über den Marketplace.
+  Stile: `3d-frei` (Standard), `2d-frei`, `3d`, `2d`, `icon`, `icon-frei`, `app`. Kein Internet nötig, Aktualisierung über den Marketplace.
 - Home Assistant: in der [Energiefluss Card](https://github.com/LinnFidelius/energiefluss-card) sind alle Symbole bereits eingebaut
 - Plotter: Datei aus `cricut` in Design Space hochladen; jede Farbe ist eine eigene Ebene
 
 ## Bauen
 
-`python3 tools/build.py` erzeugt PNGs, Varianten ohne Hintergrund, Cricut-Dateien und die Übersichten aus `src` und `icons/src` (benötigt `cairosvg`, `picosvg`, `Pillow`).
+`python3 tools/build.py` erzeugt PNGs, Varianten ohne Hintergrund, Cricut-Dateien und die Übersichten aus `src` und `icons/src` (benötigt `cairosvg`, `picosvg`, `Pillow`). Die App-Icons erzeugt vorher `python3 tools/app_icons.py` (benötigt Playwright).
 
 ## Feedback
 
