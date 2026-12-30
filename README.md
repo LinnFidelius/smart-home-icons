@@ -59,6 +59,7 @@ Wünsche und Fehler gerne über [Issues](../../issues/new/choose) melden (GitHub
 ## Weitere Karten dieser Reihe
 
 - [Shutter Plan](https://github.com/LinnFidelius/shutter-plan): Rollläden nach Sonne und Zeitfenster
+- [Plug Card](https://github.com/LinnFidelius/plug-card): Steckdosen mit Leistung, Schalter und Verlauf
 - [Energiefluss Card](https://github.com/LinnFidelius/energiefluss-card): Energiefluss im SMA-Stil
 - [Server Card](https://github.com/LinnFidelius/server-card): Hypervisor und NAS auf einen Blick
 - [Room Climate Card](https://github.com/LinnFidelius/room-climate-card): Raumklima nach Stockwerken
